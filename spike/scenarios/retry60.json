@@ -1,0 +1,15 @@
+{
+  "description": "Single 60 ms flow fallback rerun.",
+  "defaults": {
+    "plant": {"plant": "f450", "mass_kg": 1.27, "ixx": 0.0168, "iyy": 0.0168, "izz": 0.0259},
+    "thresholds": {"landed": 0}
+  },
+  "runs": [
+    {
+      "name": "vio_1270_60ms_flow_retry",
+      "scenario": "vio_hold",
+      "params": {"duration": 15, "target": 2.0, "delay_ms": 60, "flow_fallback": 1},
+      "thresholds": {"rms_horiz_m": 0.25, "max_3d_m": 0.80}
+    }
+  ]
+}

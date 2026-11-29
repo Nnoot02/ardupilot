@@ -1,0 +1,9 @@
+# SYSTEMID rate-roll chirp. Axis 7 = rate roll, requires manual throttle.
+SID_AXIS        7
+SID_MAGNITUDE   15
+SID_F_START_HZ  1.0
+SID_F_STOP_HZ   20
+SID_T_FADE_IN   3
+SID_T_REC       15
+SID_T_FADE_OUT  2
+ATC_RAT_RLL_P   0.09

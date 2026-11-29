@@ -1,0 +1,142 @@
+{
+  "sidd": "spike/out/systemid_1x/sidd.csv",
+  "step": {
+    "target": 0.5,
+    "overshoot_pct": 46.051,
+    "rise_s": 0.0521,
+    "bandwidth_hz_est": 5.676,
+    "samples": 401
+  },
+  "systemid": {
+    "curve": [
+      {
+        "freq_hz": 1.0,
+        "gain": 1.0553,
+        "phase_lag_deg": 13.0
+      },
+      {
+        "freq_hz": 1.5,
+        "gain": 1.1895,
+        "phase_lag_deg": 17.79
+      },
+      {
+        "freq_hz": 2.0,
+        "gain": 1.2769,
+        "phase_lag_deg": 32.52
+      },
+      {
+        "freq_hz": 2.5,
+        "gain": 1.345,
+        "phase_lag_deg": 39.62
+      },
+      {
+        "freq_hz": 3.0,
+        "gain": 1.5151,
+        "phase_lag_deg": 52.22
+      },
+      {
+        "freq_hz": 3.5,
+        "gain": 1.6154,
+        "phase_lag_deg": 62.73
+      },
+      {
+        "freq_hz": 4.0,
+        "gain": 1.7461,
+        "phase_lag_deg": 85.42
+      },
+      {
+        "freq_hz": 4.5,
+        "gain": 1.7226,
+        "phase_lag_deg": 104.88
+      },
+      {
+        "freq_hz": 5.0,
+        "gain": 1.5165,
+        "phase_lag_deg": 127.53
+      },
+      {
+        "freq_hz": 5.5,
+        "gain": 1.205,
+        "phase_lag_deg": 148.29
+      },
+      {
+        "freq_hz": 6.0,
+        "gain": 0.9395,
+        "phase_lag_deg": 159.67
+      },
+      {
+        "freq_hz": 6.5,
+        "gain": 0.7043,
+        "phase_lag_deg": 167.3
+      },
+      {
+        "freq_hz": 7.0,
+        "gain": 0.5818,
+        "phase_lag_deg": 171.85
+      },
+      {
+        "freq_hz": 7.5,
+        "gain": 0.4612,
+        "phase_lag_deg": 175.28
+      },
+      {
+        "freq_hz": 8.0,
+        "gain": 0.3754,
+        "phase_lag_deg": 178.14
+      },
+      {
+        "freq_hz": 8.5,
+        "gain": 0.3326,
+        "phase_lag_deg": -179.99
+      },
+      {
+        "freq_hz": 9.0,
+        "gain": 0.2996,
+        "phase_lag_deg": -178.38
+      },
+      {
+        "freq_hz": 9.5,
+        "gain": 0.2756,
+        "phase_lag_deg": -175.86
+      },
+      {
+        "freq_hz": 10.5,
+        "gain": 0.255,
+        "phase_lag_deg": -172.8
+      },
+      {
+        "freq_hz": 11.0,
+        "gain": 0.2378,
+        "phase_lag_deg": -169.14
+      },
+      {
+        "freq_hz": 11.5,
+        "gain": 0.2189,
+        "phase_lag_deg": -164.48
+      },
+      {
+        "freq_hz": 12.0,
+        "gain": 0.2047,
+        "phase_lag_deg": -158.47
+      },
+      {
+        "freq_hz": 13.0,
+        "gain": 0.1887,
+        "phase_lag_deg": -151.96
+      },
+      {
+        "freq_hz": 13.5,
+        "gain": 0.1738,
+        "phase_lag_deg": -144.94
+      },
+      {
+        "freq_hz": 14.5,
+        "gain": 0.1557,
+        "phase_lag_deg": -136.34
+      }
+    ],
+    "f3db_hz": 6.494,
+    "samples": 1499
+  },
+  "bandwidth_ratio": 1.144
+}

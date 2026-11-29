@@ -1,0 +1,68 @@
+[
+  {
+    "overshoot_pct": 1.879,
+    "rise_s": 4.9051,
+    "settle_s": 8.266,
+    "final_error_m": 0.0186,
+    "pm_deg_est": 69.21,
+    "kp": 0.8,
+    "kd": 1.2,
+    "csv": "spike/out/latency_1x_final/delay_0ms/step.csv",
+    "delay_ms": 0.0
+  },
+  {
+    "overshoot_pct": 1.889,
+    "rise_s": 4.9116,
+    "settle_s": 8.3627,
+    "final_error_m": 0.0186,
+    "pm_deg_est": 69.19,
+    "kp": 0.8,
+    "kd": 1.2,
+    "csv": "spike/out/latency_1x_final/delay_1ms/step.csv",
+    "delay_ms": 1.0
+  },
+  {
+    "overshoot_pct": 1.908,
+    "rise_s": 4.905,
+    "settle_s": 8.354,
+    "final_error_m": 0.0189,
+    "pm_deg_est": 69.16,
+    "kp": 0.8,
+    "kd": 1.2,
+    "csv": "spike/out/latency_1x_final/delay_5ms/step.csv",
+    "delay_ms": 5.0
+  },
+  {
+    "overshoot_pct": 1.887,
+    "rise_s": 4.8787,
+    "settle_s": 8.327,
+    "final_error_m": 0.0187,
+    "pm_deg_est": 69.19,
+    "kp": 0.8,
+    "kd": 1.2,
+    "csv": "spike/out/latency_1x_final/delay_10ms/step.csv",
+    "delay_ms": 10.0
+  },
+  {
+    "overshoot_pct": 1.895,
+    "rise_s": 4.8671,
+    "settle_s": 8.2955,
+    "final_error_m": 0.0187,
+    "pm_deg_est": 69.18,
+    "kp": 0.8,
+    "kd": 1.2,
+    "csv": "spike/out/latency_1x_final/delay_20ms/step.csv",
+    "delay_ms": 20.0
+  },
+  {
+    "overshoot_pct": 1.789,
+    "rise_s": 4.802,
+    "settle_s": 8.3766,
+    "final_error_m": 0.0175,
+    "pm_deg_est": 69.36,
+    "kp": 0.8,
+    "kd": 1.2,
+    "csv": "spike/out/latency_1x_final/delay_50ms/step.csv",
+    "delay_ms": 50.0
+  }
+]

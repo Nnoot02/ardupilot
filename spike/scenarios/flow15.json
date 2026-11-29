@@ -1,0 +1,15 @@
+{
+  "description": "Long dropout with flow fallback at 1x.",
+  "defaults": {
+    "plant": {"plant": "f450", "mass_kg": 1.27, "ixx": 0.0168, "iyy": 0.0168, "izz": 0.0259},
+    "thresholds": {"landed": 0}
+  },
+  "runs": [
+    {
+      "name": "vio_1270_40ms_dropout15_flow",
+      "scenario": "vio_hold",
+      "params": {"duration": 25, "target": 2.0, "delay_ms": 40, "dropout_start": 4, "dropout_s": 15, "flow_fallback": 1},
+      "thresholds": {"rms_horiz_m": 0.20, "max_3d_m": 0.50}
+    }
+  ]
+}
