@@ -1,0 +1,59 @@
+{
+  "description": "GPS-denied VIO/EKF regression on the F450 PyBullet plant.",
+  "defaults": {
+    "plant": {
+      "plant": "f450",
+      "mass_kg": 0.981,
+      "ixx": 0.013,
+      "iyy": 0.013,
+      "izz": 0.020
+    },
+    "thresholds": {
+      "landed": 0
+    }
+  },
+  "runs": [
+    {
+      "name": "vio_0ms",
+      "scenario": "vio_hold",
+      "params": {
+        "duration": 15,
+        "target": 2.0,
+        "delay_ms": 0
+      },
+      "thresholds": {
+        "rms_horiz_m": 0.15,
+        "max_3d_m": 0.30
+      }
+    },
+    {
+      "name": "vio_20ms",
+      "scenario": "vio_hold",
+      "params": {
+        "duration": 15,
+        "target": 2.0,
+        "delay_ms": 20
+      },
+      "thresholds": {
+        "rms_horiz_m": 0.20,
+        "max_3d_m": 0.50
+      }
+    },
+    {
+      "name": "vio_dropout_2s_flow",
+      "scenario": "vio_hold",
+      "params": {
+        "duration": 15,
+        "target": 2.0,
+        "delay_ms": 0,
+        "dropout_start": 5,
+        "dropout_s": 2,
+        "flow_fallback": 1
+      },
+      "thresholds": {
+        "rms_horiz_m": 0.15,
+        "max_3d_m": 0.30
+      }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+run_id,scenario,status,passed,failed_checks,error,run_dir,seed,mass_kg,ixx,iyy,izz,wind_n,wind_dir_deg,payload_kg,imu_noise,wind_mps,plant,duration,target,distance,axis,rate,gain,delay_ms,dropout_start,dropout_s,hold_n,hold_e,duration_s,flow_fallback,landed,max_3d_m,metrics_phase,rms_3d_m,rms_horiz_m,samples
+vio_1270_40ms_dropout15_flow,vio_hold,ok,True,,,spike/out/flow15/vio_1270_40ms_dropout15_flow,0,1.27,0.0168,0.0168,0.0259,0.0,0.0,0.0,0.0,0.0,f450,25.0,2.0,,,,,40.0,4.0,15.0,0.0,0.0,25.0,1,0,0.16112426045696654,HOLD,0.12305284158754871,0.06976719307584217,625

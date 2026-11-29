@@ -1,0 +1,63 @@
+# ArduPilot Copter - MAVLink VIO / EKF external-nav configuration
+# for the PyBullet SITL rig (spike/vio_inject.py).
+#
+# Verified against libraries/AP_VisualOdom/, libraries/AP_NavEKF/,
+# libraries/AP_NavEKF3/ and libraries/GCS_MAVLink/GCS_Common.cpp in this tree.
+# See spike/VIO-DESIGN.md for the source references behind every value.
+#
+# Load before boot:
+#   sim_vehicle.py -v ArduCopter --model json --add-param-file=spike/vio.parm
+# or at runtime: MAVProxy "param load spike/vio.parm" (VISO_TYPE needs a reboot)
+#
+# VISO_DELAY_MS MUST equal vio_inject.py --delay-ms.  The injector's parameter
+# audit checks this at start-up; a mismatch is reported (and aborts with
+# --param-audit strict).  Delay -> parameter mapping:
+#     --delay-ms 0    -> VISO_DELAY_MS 0
+#     --delay-ms 40   -> VISO_DELAY_MS 40
+#     --delay-ms 100  -> VISO_DELAY_MS 100
+
+# --- Visual odometry front end (libraries/AP_VisualOdom/AP_VisualOdom.cpp) ---
+VISO_TYPE       1       # 0:None 1:MAVLink 2:IntelT265 3:VOXL(ModalAI); REBOOT REQUIRED
+VISO_DELAY_MS   40      # 0..250, default 10. MUST match --delay-ms
+VISO_POS_M_NSE  0.1     # min position noise, 0.1..10 m (floors the covariance we send)
+VISO_VEL_M_NSE  0.05    # min velocity noise, 0.05..5 m/s
+VISO_YAW_M_NSE  0.05    # min yaw noise, 0.05..1.0 rad
+VISO_QUAL_MIN   0       # VISION_POSITION_ESTIMATE is decoded with quality=0 hard-coded
+# ... so VISO_QUAL_MIN must stay 0 (or -1); GCS_Common.cpp:4084
+VISO_ORIENT     0       # 0:Forward - injected NED must pass through unrotated
+VISO_POS_X      0       # camera at body origin: no lever-arm correction
+VISO_POS_Y      0
+VISO_POS_Z      0
+VISO_SCALE      1       # no scaling of injected positions
+
+# --- EKF external navigation (libraries/AP_NavEKF/AP_NavEKF_Source.cpp) ---
+# 6 = ExternalNav for every aiding source; GPS stays enabled but is not fused,
+# it only supplies the EKF origin/home (see VIO-DESIGN.md).
+AHRS_EKF_TYPE    3      # 3 = EKF3
+EK3_ENABLE       1
+EK3_PRIMARY      0
+EK3_SRC1_POSXY   6
+EK3_SRC1_VELXY   6
+EK3_SRC1_POSZ    6
+EK3_SRC1_VELZ    6
+EK3_SRC1_YAW     6
+EK3_SRC_OPTIONS  0      # do not set bit 3 (per-core sources)
+
+# --- Optional, only for runs without a GPS fix -----------------------------
+# Keep GPS1_TYPE at its default (1 = AUTO) whenever the SITL GPS can get a fix:
+# the EKF then sets its own origin from the first good GPS fix and Copter derives
+# home from the EKF.  If the rig has no GPS at all, either
+#   * let vio_inject.py send SET_GPS_GLOBAL_ORIGIN (default --send-origin auto), or
+#   * set GPS1_TYPE 0 and skip the GPS arming check.
+# Uncomment both lines only for a no-GPS run:
+# GPS1_TYPE       0
+# ARMING_SKIPCHK  8      # bit 3 = GPS lock; add 4 to skip the compass check too
+
+# Notes:
+# * ARMING_SKIPCHK bit 18 (262144) skips the VisualOdom arming check.  Do not set
+#   it: with VISO_TYPE=1 a healthy, streaming injector is required before arming.
+# * FS_EKF_ACTION defaults to 1 (Land).  A VIO dropout longer than about 10 s
+#   drops EKF horizontal position and triggers that failsafe.
+# * EK3_GLITCH_RAD / EK3_POS_I_GATE are left at their defaults; dropout recovery
+#   uses a VISION_POSITION_ESTIMATE reset_counter bump, which forces a position
+#   reset instead of relying on the innovation gates.

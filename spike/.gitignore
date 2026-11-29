@@ -1,0 +1,9 @@
+# Local UAV spike artifacts. Raw logs, CSVs, generated params, and run
+# directories are reproducible from the scripts; only the report, audit notes
+# and curated summaries are tracked.
+__pycache__/
+*.pyc
+out/*
+!out/SPIKE-REPORT.md
+!out/audit/
+!out/audit/**

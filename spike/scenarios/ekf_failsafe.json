@@ -1,0 +1,32 @@
+{
+  "description": "EKF failsafe path: no-flow VIO dropout must drive Copter to Land.",
+  "defaults": {
+    "plant": {
+      "plant": "f450",
+      "mass_kg": 0.981,
+      "ixx": 0.013,
+      "iyy": 0.013,
+      "izz": 0.020
+    }
+  },
+  "runs": [
+    {
+      "name": "ekf_failsafe_dropout",
+      "scenario": "vio_hold",
+      "params": {
+        "duration": 25,
+        "target": 2.0,
+        "delay_ms": 0,
+        "dropout_start": 4,
+        "dropout_s": 15,
+        "flow_fallback": 0
+      },
+      "thresholds": {
+        "landed": {
+          "min": 1,
+          "max": 1
+        }
+      }
+    }
+  ]
+}

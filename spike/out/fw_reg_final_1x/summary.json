@@ -1,0 +1,32 @@
+[
+  {
+    "test": "arming",
+    "passed": true,
+    "detail": "rejected at 9.0 V; armed at 12.6 V"
+  },
+  {
+    "test": "guided_timeout",
+    "passed": true,
+    "detail": "peak=0.95 m/s, mode=GUIDED, |v|=0.054 m/s after GUID_TIMEOUT=1.0"
+  },
+  {
+    "test": "rc_failsafe",
+    "passed": true,
+    "detail": "RC fail -> RTL"
+  },
+  {
+    "test": "battery_failsafe",
+    "passed": true,
+    "detail": "low battery -> LAND"
+  },
+  {
+    "test": "mode_transitions",
+    "passed": true,
+    "detail": "LOITER=True; GUIDED=True; RTL=True; LAND=True"
+  },
+  {
+    "test": "ekf_failsafe",
+    "passed": true,
+    "detail": "landed=1, passed=True"
+  }
+]

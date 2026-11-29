@@ -1,0 +1,11 @@
+# Firmware behaviour regression parameters. Plant-independent SITL checks.
+ARMING_CHECK      1
+BATT_ARM_VOLT     10.5
+BATT_LOW_VOLT     11.0
+BATT_LOW_TIMER    1
+BATT_FS_LOW_ACT   1
+FS_THR_ENABLE     1
+FS_EKF_ACTION     1
+GUID_TIMEOUT      1.0
+SIM_BATT_VOLTAGE  12.6
+SIM_RC_FAIL       0

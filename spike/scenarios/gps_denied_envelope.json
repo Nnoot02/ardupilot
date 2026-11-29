@@ -1,0 +1,61 @@
+{
+  "description": "Fallback envelope: 1.27 kg plant with 40 ms VIO delay and flow+range fallback.",
+  "defaults": {
+    "plant": {
+      "plant": "f450",
+      "mass_kg": 1.27,
+      "ixx": 0.0168,
+      "iyy": 0.0168,
+      "izz": 0.0259
+    },
+    "thresholds": {
+      "landed": 0
+    }
+  },
+  "runs": [
+    {
+      "name": "vio_1270_0ms",
+      "scenario": "vio_hold",
+      "params": {
+        "duration": 15,
+        "target": 2.0,
+        "delay_ms": 0,
+        "flow_fallback": 0
+      },
+      "thresholds": {
+        "rms_horiz_m": 0.15,
+        "max_3d_m": 0.30
+      }
+    },
+    {
+      "name": "vio_1270_40ms_flow",
+      "scenario": "vio_hold",
+      "params": {
+        "duration": 15,
+        "target": 2.0,
+        "delay_ms": 40,
+        "flow_fallback": 1
+      },
+      "thresholds": {
+        "rms_horiz_m": 0.20,
+        "max_3d_m": 0.50
+      }
+    },
+    {
+      "name": "vio_1270_40ms_dropout_flow",
+      "scenario": "vio_hold",
+      "params": {
+        "duration": 15,
+        "target": 2.0,
+        "delay_ms": 40,
+        "dropout_start": 5,
+        "dropout_s": 2,
+        "flow_fallback": 1
+      },
+      "thresholds": {
+        "rms_horiz_m": 0.25,
+        "max_3d_m": 0.60
+      }
+    }
+  ]
+}

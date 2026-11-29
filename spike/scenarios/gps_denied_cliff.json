@@ -1,0 +1,47 @@
+{
+  "description": "Cliff bracket at 50 ms VIO delay, 1.27 kg with flow+range fallback.",
+  "defaults": {
+    "plant": {
+      "plant": "f450",
+      "mass_kg": 1.27,
+      "ixx": 0.0168,
+      "iyy": 0.0168,
+      "izz": 0.0259
+    },
+    "thresholds": {
+      "landed": 0
+    }
+  },
+  "runs": [
+    {
+      "name": "vio_1270_50ms_flow",
+      "scenario": "vio_hold",
+      "params": {
+        "duration": 15,
+        "target": 2.0,
+        "delay_ms": 50,
+        "flow_fallback": 1
+      },
+      "thresholds": {
+        "rms_horiz_m": 0.25,
+        "max_3d_m": 0.80
+      }
+    },
+    {
+      "name": "vio_1270_50ms_dropout5_flow",
+      "scenario": "vio_hold",
+      "params": {
+        "duration": 20,
+        "target": 2.0,
+        "delay_ms": 50,
+        "dropout_start": 5,
+        "dropout_s": 5,
+        "flow_fallback": 1
+      },
+      "thresholds": {
+        "rms_horiz_m": 0.30,
+        "max_3d_m": 0.90
+      }
+    }
+  ]
+}
